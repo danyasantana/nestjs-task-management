@@ -5,7 +5,7 @@
 [circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
 [circleci-url]: https://circleci.com/gh/nestjs/nest
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
+  <p align="center">Um framework <a href="http://nodejs.org" target="_blank">Node.js</a> progressivo para a construção de aplicações do lado do servidor (server-side) eficientes e escaláveis.</p>
     <p align="center">
 <a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
 <a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
@@ -21,78 +21,114 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+## Descrição
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+# 📋 Task Manager API (Em desenvolvimento)
 
-## Project setup
+Uma API robusta para gerenciamento de tarefas desenvolvida com o ecossistema **NestJS**. Este projeto foca em escalabilidade, tipagem forte e manutenção facilitada.
+
+---
+
+## 🚀 Tecnologias Utilizadas
+
+Este projeto foi construído utilizando as seguintes ferramentas:
+
+* **[Node.js](https://nodejs.org/)** - Ambiente de execução JavaScript.
+* **[NestJS](https://nestjs.com/)** - Framework progressivo para Node.js (utilizando **Nest-CLI**).
+* **[TypeScript](https://www.typescriptlang.org/)** - Linguagem principal para maior segurança de tipos.
+* **[TypeORM](https://typeorm.io/)** - ORM para integração com banco de dados.
+* **[PostgreSQL](https://www.postgresql.org/)** - Banco de dados relacional.
+* **[Yarn](https://yarnpkg.com/)** - Gerenciador de pacotes.
+
+---
+
+## 🛠️ Pré-requisitos
+
+Antes de começar, você precisará ter instalado em sua máquina:
+* Node.js (LTS recomendado)
+* Yarn
+* PostgreSQL (ou uma instância Docker rodando o banco)
+
+---
+
+## 🏁 Como Começar
+
+### 1. Clone o repositório
+```bash
+git clone [https://github.com/danyasantana/nestjs-task-management.git](https://github.com/danyasantana/nestjs-task-management.git)
+cd nestjs-task-management
+
+```
+
+## Configuração do Projeto
 
 ```bash
 $ yarn install
 ```
 
-## Compile and run the project
+## Compilação e Execução
 
 ```bash
-# development
+# desenvolvimento
 $ yarn run start
 
-# watch mode
+# modo de observação (watch mode)
 $ yarn run start:dev
 
-# production mode
+# modo de produção
 $ yarn run start:prod
 ```
 
-## Run tests
+## Execução de Testes
 
 ```bash
-# unit tests
+# testes unitários
 $ yarn run test
 
-# e2e tests
+# testes de ponta a ponta (e2e)
 $ yarn run test:e2e
 
-# test coverage
+# cobertura de testes
 $ yarn run test:cov
 ```
 
-## Deployment
+Implantação (Deployment)
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Quando você estiver pronto para implantar sua aplicação NestJS em produção, existem alguns passos fundamentais para garantir que ela rode da forma mais eficiente possível. Confira a documentação de deploy para mais informações.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+Se você procura uma plataforma em nuvem para hospedar sua aplicação NestJS, conheça o Mau, a plataforma oficial para implantar aplicações NestJS na AWS. O Mau torna o deploy simples e rápido, exigindo apenas alguns passos:
 ```bash
-$ yarn install -g @nestjs/mau
-$ mau deploy
+
+$yarn install -g @nestjs/mau$ mau deploy
+
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Com o Mau, você pode implantar sua aplicação com poucos cliques, permitindo que você foque no desenvolvimento de funcionalidades em vez de gerenciar infraestrutura.
 
-## Resources
+## Recursos
 
-Check out a few resources that may come in handy when working with NestJS:
+Confira alguns recursos que podem ser úteis ao trabalhar com NestJS:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+- Visite a [Documentação do NestJS](https://docs.nestjs.com) tpara aprender mais sobre o framework.
+- Para dúvidas e suporte, visite nosso [canal no Discord](https://discord.gg/G7Qnnhy).
+- Para se aprofundar e ter uma experiência mais prática, confira nossos video [cursos](https://courses.nestjs.com/) oficiais.
+- Implante sua aplicação na AWS com a ajuda do [NestJS Mau](https://mau.nestjs.com) em poucos cliques.
+- Visualize o gráfico da sua aplicação e interaja com o NestJS em tempo real usando o [NestJS Devtools](https://devtools.nestjs.com).
+- Precisa de ajuda com seu projeto (de meio período a tempo integral)? Confira nosso [suporte empresarial](https://enterprise.nestjs.com) oficial.
+- Para ficar por dentro das atualizações, siga-nos no [X](https://x.com/nestframework) e [LinkedIn](https://linkedin.com/company/nestjs).
+- Procurando um emprego ou quer oferecer uma vaga? Confira nosso [painel de empregos](https://jobs.nestjs.com) oficial.
 
-## Support
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Suporte
 
-## Stay in touch
+O Nest é um projeto de código aberto sob a licença MIT. Ele cresce graças aos patrocinadores e ao apoio de apoiadores incríveis. Se você quiser se juntar a eles, [leia mais aqui](https://docs.nestjs.com/support).
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
+## Fique ligado
+
+- Autor - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
 - Website - [https://nestjs.com](https://nestjs.com/)
 - Twitter - [@nestframework](https://twitter.com/nestframework)
 
-## License
+## Licença
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Nest possui [licença MIT](https://github.com/nestjs/nest/blob/master/LICENSE).
