@@ -40,6 +40,8 @@ Este projeto foi construído utilizando as seguintes ferramentas:
 * **[PostgreSQL](https://www.postgresql.org/)** - Banco de dados relacional.
 * **[Yarn](https://yarnpkg.com/)** - Gerenciador de pacotes.
 
+**NOTA: O repositório em quetão está em desenvolvimento. Não está utilizável ainda.**
+
 ---
 
 ## 🛠️ Pré-requisitos
