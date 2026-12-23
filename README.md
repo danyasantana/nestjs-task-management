@@ -1,136 +1,169 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Task Manager (NestJS + Angular)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Aplicação full-stack para gerenciamento de tarefas por usuário, com backend em **NestJS** (REST + GraphQL) e frontend em **Angular**.
 
-  <p align="center">Um framework <a href="http://nodejs.org" target="_blank">Node.js</a> progressivo para a construção de aplicações do lado do servidor (server-side) eficientes e escaláveis.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+O projeto inclui autenticação JWT, isolamento de tarefas por usuário, validação de dados, logs de requisições/erros e testes automatizados.
 
-## Descrição
+## Stack
 
-# 📋 Task Manager API (Em desenvolvimento)
+- **Backend:** Node.js, NestJS, TypeScript, TypeORM
+- **Banco de dados:** PostgreSQL (padrão) ou SQLite via `sql.js` (modo local/testes)
+- **Auth:** JWT (`@nestjs/jwt` / Passport)
+- **API:** REST + GraphQL (Apollo)
+- **Frontend:** Angular (standalone), Angular CDK (drag-and-drop)
+- **Testes:** Jest (backend/e2e) e Vitest (frontend)
 
-Uma API robusta para gerenciamento de tarefas desenvolvida com o ecossistema **NestJS**. Este projeto foca em escalabilidade, tipagem forte e manutenção facilitada.
+## Funcionalidades
 
----
+- Cadastro e login de usuários
+- Autenticação com token JWT
+- CRUD de tarefas (criar, listar, editar, alterar status, excluir)
+- Tarefas isoladas por usuário autenticado
+- Quadro Kanban no frontend (`OPEN`, `IN_PROGRESS`, `DONE`)
+- Busca/filtro de tarefas
+- Logs HTTP no backend (sem registrar senha/token)
 
-## 🚀 Tecnologias Utilizadas
+## Pré-requisitos
 
-Este projeto foi construído utilizando as seguintes ferramentas:
+- Node.js + npm
+- PostgreSQL local (se usar o modo padrão `postgres`)
 
-* **[Node.js](https://nodejs.org/)** - Ambiente de execução JavaScript.
-* **[NestJS](https://nestjs.com/)** - Framework progressivo para Node.js (utilizando **Nest-CLI**).
-* **[TypeScript](https://www.typescriptlang.org/)** - Linguagem principal para maior segurança de tipos.
-* **[TypeORM](https://typeorm.io/)** - ORM para integração com banco de dados.
-* **[PostgreSQL](https://www.postgresql.org/)** - Banco de dados relacional.
-* **[Yarn](https://yarnpkg.com/)** - Gerenciador de pacotes.
+> Para o frontend, use uma versão do Node compatível com o Angular CLI do projeto (ex.: Node 24.x). Se usar `nvm`, selecione a versão antes de rodar o `client/`.
 
-**NOTA: O repositório em quetão está em desenvolvimento. Não está utilizável ainda.**
+## Configuração do `.env` (segura)
 
----
+Documentar a **configuração** do `.env` é seguro quando você registra apenas os **nomes das variáveis** e **valores de exemplo/placeholders**.
 
-## 🛠️ Pré-requisitos
+**Não é seguro** colocar no README (ou no Git) valores reais como:
+- senha real do banco (`DB_PASSWORD`)
+- segredo real do JWT (`JWT_SECRET`)
+- credenciais/URLs privadas de ambientes reais
 
-Antes de começar, você precisará ter instalado em sua máquina:
-* Node.js (LTS recomendado)
-* Yarn
-* PostgreSQL (ou uma instância Docker rodando o banco)
+### Como configurar
 
----
-
-## 🏁 Como Começar
-
-### 1. Clone o repositório
-```bash
-git clone [https://github.com/danyasantana/nestjs-task-management.git](https://github.com/danyasantana/nestjs-task-management.git)
-cd nestjs-task-management
-
-```
-
-## Configuração do Projeto
+1. Copie o arquivo de exemplo:
 
 ```bash
-$ yarn install
+cp .env.example .env
 ```
 
-## Compilação e Execução
+2. Edite o `.env` com os valores do seu ambiente local.
+
+O `.env` já está no `.gitignore` (não deve ser commitado). O `.env.example` deve conter apenas placeholders.
+
+### Variáveis de ambiente
+
+```env
+# Database
+DB_TYPE=postgres
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
+DB_NAME=task_management
+# Use false em produção e rode migrations.
+DB_SYNCHRONIZE=true
+
+# Modo SQLite local (alternativa para desenvolvimento/testes)
+# DB_TYPE=sqljs
+# DB_FILE=task-management.sqlite
+
+# Auth
+JWT_SECRET=change-me
+
+# App
+PORT=3000
+CORS_ORIGIN=http://localhost:4200
+LOG_LEVEL=log
+```
+
+Observações:
+- `DB_SYNCHRONIZE=true` é recomendado apenas para desenvolvimento local.
+- `JWT_SECRET` deve ser um valor forte no seu ambiente local (não compartilhe/publicue).
+- `CORS_ORIGIN` controla qual origem do frontend pode acessar a API.
+
+## Como rodar (backend)
+
+Na raiz do projeto:
 
 ```bash
-# desenvolvimento
-$ yarn run start
-
-# modo de observação (watch mode)
-$ yarn run start:dev
-
-# modo de produção
-$ yarn run start:prod
+npm install
+npm run start:dev
 ```
 
-## Execução de Testes
+API (padrão): `http://localhost:3000`
+
+### Modo SQLite local (opcional, sem PostgreSQL)
 
 ```bash
-# testes unitários
-$ yarn run test
-
-# testes de ponta a ponta (e2e)
-$ yarn run test:e2e
-
-# cobertura de testes
-$ yarn run test:cov
+DB_TYPE=sqljs DB_FILE=task-management.sqlite JWT_SECRET=change-me CORS_ORIGIN=http://localhost:4200 npm run start:dev
 ```
 
-Implantação (Deployment)
+## Como rodar (frontend)
 
-Quando você estiver pronto para implantar sua aplicação NestJS em produção, existem alguns passos fundamentais para garantir que ela rode da forma mais eficiente possível. Confira a documentação de deploy para mais informações.
+Em outro terminal:
 
-Se você procura uma plataforma em nuvem para hospedar sua aplicação NestJS, conheça o Mau, a plataforma oficial para implantar aplicações NestJS na AWS. O Mau torna o deploy simples e rápido, exigindo apenas alguns passos:
 ```bash
-
-$yarn install -g @nestjs/mau$ mau deploy
-
+cd client
+npm install
+npm start
 ```
 
-Com o Mau, você pode implantar sua aplicação com poucos cliques, permitindo que você foque no desenvolvimento de funcionalidades em vez de gerenciar infraestrutura.
+Frontend: `http://localhost:4200`
 
-## Recursos
+## GraphQL
 
-Confira alguns recursos que podem ser úteis ao trabalhar com NestJS:
+- Endpoint GraphQL: `http://localhost:3000/graphql`
+- O GraphQL funciona em paralelo com a API REST.
 
-- Visite a [Documentação do NestJS](https://docs.nestjs.com) tpara aprender mais sobre o framework.
-- Para dúvidas e suporte, visite nosso [canal no Discord](https://discord.gg/G7Qnnhy).
-- Para se aprofundar e ter uma experiência mais prática, confira nossos video [cursos](https://courses.nestjs.com/) oficiais.
-- Implante sua aplicação na AWS com a ajuda do [NestJS Mau](https://mau.nestjs.com) em poucos cliques.
-- Visualize o gráfico da sua aplicação e interaja com o NestJS em tempo real usando o [NestJS Devtools](https://devtools.nestjs.com).
-- Precisa de ajuda com seu projeto (de meio período a tempo integral)? Confira nosso [suporte empresarial](https://enterprise.nestjs.com) oficial.
-- Para ficar por dentro das atualizações, siga-nos no [X](https://x.com/nestframework) e [LinkedIn](https://linkedin.com/company/nestjs).
-- Procurando um emprego ou quer oferecer uma vaga? Confira nosso [painel de empregos](https://jobs.nestjs.com) oficial.
+Operações principais:
+- `signUp(input: { username, password })`
+- `signIn(input: { username, password }) { accessToken }`
+- `me { id username }` (requer JWT)
+- `tasks(filter: { status, search })` (requer JWT)
+- `createTask`, `updateTask`, `updateTaskStatus`, `deleteTask` (requer JWT)
 
+Para operações protegidas, envie o header:
 
-## Suporte
+```json
+{
+  "Authorization": "Bearer SEU_TOKEN_AQUI"
+}
+```
 
-O Nest é um projeto de código aberto sob a licença MIT. Ele cresce graças aos patrocinadores e ao apoio de apoiadores incríveis. Se você quiser se juntar a eles, [leia mais aqui](https://docs.nestjs.com/support).
+## Rotas REST principais
 
-## Fique ligado
+### Auth
+- `POST /auth/signup` — cria usuário
+- `POST /auth/signin` — retorna JWT (texto)
+- `GET /auth/me` — retorna usuário autenticado (requer JWT)
 
-- Autor - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Tasks (requer JWT)
+- `GET /tasks` — lista tarefas do usuário (`status` e `search` opcionais)
+- `GET /tasks/:id` — detalhe da tarefa
+- `POST /tasks` — cria tarefa
+- `PATCH /tasks/:id` — atualiza título/descrição
+- `PATCH /tasks/:id/status` — atualiza status
+- `DELETE /tasks/:id` — remove tarefa
 
-## Licença
+## Testes
 
-Nest possui [licença MIT](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Backend
+
+```bash
+npm test
+npm run test:e2e
+```
+
+### Frontend
+
+```bash
+cd client
+npm test -- --watch=false
+```
+
+## Observações
+
+- O projeto está configurado para uso local/desenvolvimento.
+- Não há deploy configurado neste repositório.
+- Não commite arquivos locais como `.env`, `*.sqlite`, `dist/` e `node_modules/`.
