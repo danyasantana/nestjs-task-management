@@ -1,4 +1,6 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Exclude } from 'class-transformer';
+import { Task } from '../tasks/task-entity';
 
 @Entity()
 export class User {
@@ -9,5 +11,9 @@ export class User {
   username: string;
 
   @Column()
+  @Exclude()
   password: string;
+
+  @OneToMany(() => Task, (task) => task.user)
+  tasks: Task[];
 }
