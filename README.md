@@ -6,15 +6,15 @@
 
 Aplicação full-stack para gerenciamento de tarefas por usuário, com backend em **NestJS** (REST + GraphQL) e frontend em **Angular**.
 
-O projeto inclui autenticação JWT, isolamento de tarefas por usuário, validação de dados, logs de requisições/erros e testes automatizados.
+Projeto de portfólio para praticar API REST e GraphQL, autenticação e testes com NestJS, e consumo de uma API por um front-end em Angular.
 
 ## Stack
 
-- **Backend:** Node.js, NestJS, TypeScript, TypeORM
+- **Backend:** Node.js, NestJS 11, TypeScript, TypeORM
 - **Banco de dados:** PostgreSQL (padrão) ou SQLite via `sql.js` (modo local/testes)
 - **Auth:** JWT (`@nestjs/jwt` / Passport)
 - **API:** REST + GraphQL (Apollo)
-- **Frontend:** Angular (standalone), Angular CDK (drag-and-drop)
+- **Frontend:** Angular 22 (standalone), Angular CDK (drag-and-drop)
 - **Testes:** Jest (backend/e2e) e Vitest (frontend)
 
 ## Funcionalidades
@@ -26,6 +26,22 @@ O projeto inclui autenticação JWT, isolamento de tarefas por usuário, valida�
 - Quadro Kanban no frontend (`OPEN`, `IN_PROGRESS`, `DONE`)
 - Busca/filtro de tarefas
 - Logs HTTP no backend (sem registrar senha/token)
+
+## Segurança e qualidade
+
+- **Senhas armazenadas com hash (bcrypt).**
+- **Rate limit no login e no cadastro:** por padrão, 5 tentativas por minuto por IP em `POST /auth/signin`, `POST /auth/signup` e nas mutations `signIn` e `signUp` (REST e GraphQL). Ao exceder, a API responde `429`. Configurável com `THROTTLE_TTL` e `THROTTLE_LIMIT`.
+- **Validação de dados:** DTOs com `class-validator` e `ValidationPipe` (`whitelist` e `transform`). Entradas inválidas, como `title: null`, retornam `400`.
+- **Testes automatizados:** 27 no total. Back-end: 18 (12 unitários e 6 e2e, incluindo o caso do `429`). Front-end: 9.
+- **CI:** o GitHub Actions executa testes e build do back-end e do front-end em push e pull request.
+- **Dependências:** as vulnerabilidades conhecidas e o plano de atualização estão em [SECURITY.md](SECURITY.md).
+
+## Organização do backend
+
+- `src/app.module.ts`: módulo raiz (configuração, TypeORM, GraphQL e throttler).
+- `src/auth/`: módulo de autenticação (cadastro/login, JWT, usuários e guards).
+- `src/tasks/`: módulo de tarefas (CRUD REST/GraphQL, entidade e regras por usuário).
+- `src/common/`: utilitários compartilhados (ex.: guard de rate limit para GraphQL).
 
 ## Pré-requisitos
 
@@ -48,10 +64,16 @@ cp .env.example .env
 
 ## Como rodar (backend)
 
+No modo PostgreSQL (padrão), crie o banco antes de iniciar (ajuste o nome se mudar `DB_NAME` no `.env`):
+
+```bash
+createdb task_management
+```
+
 Na raiz do projeto:
 
 ```bash
-npm install
+npm ci
 npm run start:dev
 ```
 
@@ -59,9 +81,13 @@ API (padrão): `http://localhost:3000`
 
 ### Modo SQLite local (opcional, sem PostgreSQL)
 
+Em bash:
+
 ```bash
 DB_TYPE=sqljs DB_FILE=task-management.sqlite JWT_SECRET=change-me CORS_ORIGIN=http://localhost:4200 npm run start:dev
 ```
+
+No Windows, defina essas variáveis no `.env` (ex.: `DB_TYPE=sqljs`, `DB_FILE=task-management.sqlite`) e rode `npm run start:dev`.
 
 ## Como rodar (frontend)
 
@@ -69,11 +95,15 @@ Em outro terminal:
 
 ```bash
 cd client
-npm install
+npm ci
 npm start
 ```
 
 Frontend: `http://localhost:4200`
+
+### Primeiro uso
+
+Com backend e frontend rodando, abra `http://localhost:4200`, crie uma conta e crie sua primeira tarefa.
 
 ## GraphQL
 
