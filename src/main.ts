@@ -16,7 +16,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { logger: getLogLevels() });
   const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:4200';
   app.enableCors({ origin: corsOrigin });
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.useGlobalInterceptors(
     new ClassSerializerInterceptor(new Reflector()),
     new LoggingInterceptor(),

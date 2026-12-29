@@ -124,6 +124,12 @@ interface Column {
           <button type="button" class="secondary" (click)="closePanel()">Fechar</button>
         </div>
 
+        @if (panelError()) {
+          <div class="alert error" role="alert">
+            <span>{{ panelError() }}</span>
+          </div>
+        }
+
         @if (panelMode() === 'detail' && selectedTask(); as task) {
           <div class="detail">
             <p class="muted">Status</p>
@@ -177,6 +183,7 @@ export class BoardPage implements OnInit {
   readonly loading = signal(false);
   readonly saving = signal(false);
   readonly error = signal('');
+  readonly panelError = signal('');
   readonly panelOpen = signal(false);
   readonly panelMode = signal<'create' | 'edit' | 'detail'>('create');
   readonly selectedTask = signal<Task | null>(null);
@@ -219,29 +226,33 @@ export class BoardPage implements OnInit {
   openCreate(): void {
     this.selectedTask.set(null);
     this.panelMode.set('create');
+    this.panelError.set('');
     this.panelOpen.set(true);
   }
 
   openEdit(task: Task): void {
     this.selectedTask.set(task);
     this.panelMode.set('edit');
+    this.panelError.set('');
     this.panelOpen.set(true);
   }
 
   openDetail(task: Task): void {
     this.selectedTask.set(task);
     this.panelMode.set('detail');
+    this.panelError.set('');
     this.panelOpen.set(true);
   }
 
   closePanel(): void {
     this.panelOpen.set(false);
     this.selectedTask.set(null);
+    this.panelError.set('');
   }
 
   saveTask(value: { title: string; description: string }): void {
     this.saving.set(true);
-    this.error.set('');
+    this.panelError.set('');
     const selected = this.selectedTask();
     const request = selected
       ? this.tasksService.updateTask(selected.id, value)
@@ -255,7 +266,7 @@ export class BoardPage implements OnInit {
       },
       error: (err) => {
         this.saving.set(false);
-        this.error.set(this.message(err));
+        this.panelError.set(this.message(err));
       },
     });
   }

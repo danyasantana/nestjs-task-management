@@ -40,7 +40,7 @@ export class TasksRepository extends Repository<Task> {
       );
     }
 
-    query.orderBy('task.id', 'ASC');
+    query.orderBy('task.createdAt', 'ASC').addOrderBy('task.id', 'ASC');
 
     if (limit) {
       query.take(limit);

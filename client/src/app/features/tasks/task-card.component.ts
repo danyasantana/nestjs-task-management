@@ -4,7 +4,13 @@ import { Task, TaskStatus } from '../../shared/models';
 @Component({
   selector: 'app-task-card',
   template: `
-    <article class="task-card" (click)="select.emit(task)">
+    <article
+      class="task-card"
+      tabindex="0"
+      role="button"
+      (click)="select.emit(task)"
+      (keydown)="onCardKeydown($event)"
+    >
       <div class="task-card-top">
         <h3>{{ task.title }}</h3>
       </div>
@@ -18,6 +24,7 @@ import { Task, TaskStatus } from '../../shared/models';
           [id]="'move-' + task.id"
           [value]="task.status"
           (click)="$event.stopPropagation()"
+          (keydown)="$event.stopPropagation()"
           (change)="onMove($event)"
           aria-label="Mover para"
         >
@@ -59,6 +66,14 @@ export class TaskCardComponent {
     const value = (event.target as HTMLSelectElement).value as TaskStatus;
     if (value !== this.task.status) {
       this.move.emit(value);
+    }
+  }
+
+  onCardKeydown(event: KeyboardEvent): void {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.select.emit(this.task);
     }
   }
 }
