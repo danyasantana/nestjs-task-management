@@ -29,7 +29,7 @@ Projeto de portfólio para praticar API REST e GraphQL, autenticação e testes 
 
 ## Segurança e qualidade
 
-- **Senhas armazenadas com hash (bcrypt).**
+- **Hash de senhas:** armazenadas com bcrypt, nunca em texto puro.
 - **Rate limit no login e no cadastro:** por padrão, 5 tentativas por minuto por IP em `POST /auth/signin`, `POST /auth/signup` e nas mutations `signIn` e `signUp` (REST e GraphQL). Ao exceder, a API responde `429`. Configurável com `THROTTLE_TTL` e `THROTTLE_LIMIT`.
 - **Validação de dados:** DTOs com `class-validator` e `ValidationPipe` (`whitelist` e `transform`). Entradas inválidas, como `title: null`, retornam `400`.
 - **Testes automatizados:** 27 no total. Back-end: 18 (12 unitários e 6 e2e, incluindo o caso do `429`). Front-end: 9.
